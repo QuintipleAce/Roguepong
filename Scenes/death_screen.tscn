@@ -1,0 +1,109 @@
+[gd_scene format=3 uid="uid://bmsn64dwjhv88"]
+
+[ext_resource type="PackedScene" uid="uid://bkgsgplmdrdk4" path="res://Scenes/ball.tscn" id="1_8hps1"]
+[ext_resource type="FontFile" uid="uid://dejutynnlal3y" path="res://Fonts/Audiowide/Audiowide-Regular.ttf" id="1_rwas2"]
+[ext_resource type="Script" uid="uid://dhkgi7qlw4ty" path="res://Scenes/death_screen.gd" id="1_tseak"]
+[ext_resource type="Shader" uid="uid://ci4xhq1ks5iqb" path="res://Scenes/level.gdshader" id="4_amiou"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_rh4jx"]
+font = ExtResource("1_rwas2")
+font_size = 128
+outline_size = 29
+outline_color = Color(0.033853278, 0.033853278, 0.033853274, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_bup86"]
+font = ExtResource("1_rwas2")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rh4jx"]
+size = Vector2(1309, 10)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vb6s7"]
+shader = ExtResource("4_amiou")
+
+[node name="DeathScreen" type="Node2D" unique_id=305370663]
+script = ExtResource("1_tseak")
+
+[node name="Control" type="Control" parent="." unique_id=2116415716]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1280.0
+offset_bottom = 720.0
+
+[node name="ColorRect" type="ColorRect" parent="Control" unique_id=913120830]
+layout_mode = 1
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(0.2520276, 0.25202766, 0.25202763, 1)
+
+[node name="Label" type="Label" parent="Control" unique_id=1972251481]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -65.5
+offset_top = 150.0
+offset_right = 26.5
+offset_bottom = 173.0
+grow_horizontal = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+text = "GAME OVER"
+label_settings = SubResource("LabelSettings_rh4jx")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="Control" unique_id=2096321911]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -110.5
+offset_top = -270.0
+offset_right = 110.5
+offset_bottom = -249.0
+grow_horizontal = 2
+grow_vertical = 0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+text = "press any key to restart"
+label_settings = SubResource("LabelSettings_bup86")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=371205157]
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1035132401]
+position = Vector2(644.5, -5)
+shape = SubResource("RectangleShape2D_rh4jx")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=1706846986]
+position = Vector2(646, 725)
+shape = SubResource("RectangleShape2D_rh4jx")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=160195147]
+position = Vector2(-5, 345)
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_rh4jx")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D" unique_id=1153982439]
+position = Vector2(1285, 394)
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_rh4jx")
+
+[node name="Ball" parent="." unique_id=618609626 instance=ExtResource("1_8hps1")]
+position = Vector2(640, 360)
+
+[node name="Ball2" parent="." unique_id=1867955286 instance=ExtResource("1_8hps1")]
+position = Vector2(680, 360)
+
+[node name="Ball3" parent="." unique_id=679556125 instance=ExtResource("1_8hps1")]
+position = Vector2(600, 360)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=919589604]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=251744048]
+material = SubResource("ShaderMaterial_vb6s7")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2

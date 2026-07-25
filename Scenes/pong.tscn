@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://oopy3lps33rp"]
+
+[ext_resource type="Script" uid="uid://0plle1x0sh4t" path="res://Scenes/pong.gd" id="1_ygpet"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_fy3rc"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_bup86"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_iko0n"]
+radius = 5.0
+height = 100.0
+
+[node name="Pong" type="AnimatableBody2D" unique_id=1411538313 groups=["Paddles"]]
+collision_layer = 2
+collision_mask = 5
+script = ExtResource("1_ygpet")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=1398930227]
+position = Vector2(0, 1.5974045e-05)
+scale = Vector2(10, 90.00003)
+mesh = SubResource("BoxMesh_fy3rc")
+
+[node name="MeshInstance2D2" type="MeshInstance2D" parent="." unique_id=309381443]
+position = Vector2(0, -45)
+scale = Vector2(10, 10)
+mesh = SubResource("SphereMesh_bup86")
+
+[node name="MeshInstance2D3" type="MeshInstance2D" parent="." unique_id=2105274379]
+position = Vector2(0, 45)
+scale = Vector2(10, 10)
+mesh = SubResource("SphereMesh_bup86")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=160001342]
+shape = SubResource("CapsuleShape2D_iko0n")
+one_way_collision = true
+one_way_collision_direction = Vector2(-1, 0)

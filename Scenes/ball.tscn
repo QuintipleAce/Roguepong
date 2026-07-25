@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://bkgsgplmdrdk4"]
+
+[ext_resource type="Script" uid="uid://pxat0lyce4hb" path="res://Scenes/ball.gd" id="1_d60mj"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_rh4jx"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_rh4jx"]
+radius = 14.0
+
+[node name="Ball" type="CharacterBody2D" unique_id=618609626]
+collision_mask = 2
+slide_on_ceiling = false
+floor_stop_on_slope = false
+script = ExtResource("1_d60mj")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=1385829869]
+position = Vector2(0, 5.722046e-06)
+scale = Vector2(28.031752, 28.031757)
+mesh = SubResource("SphereMesh_rh4jx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=397769673]
+position = Vector2(0, 4.5474735e-13)
+scale = Vector2(0.99999994, 0.99999994)
+shape = SubResource("CircleShape2D_rh4jx")
+
+[node name="startTimer" type="Timer" parent="." unique_id=2126267373]
+one_shot = true
+autostart = true
+
+[connection signal="timeout" from="startTimer" to="." method="_on_start_timer_timeout"]

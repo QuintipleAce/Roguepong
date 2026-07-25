@@ -1,0 +1,16 @@
+Rogue Pong
+pongs on all four sides
+goal is to keep ball in (incredibly hard)
+after attempt, make it so there is a shop of some kind
+Boosts:
+	bigger pongs
+	faster movement
+	abilities?: slow down, freeze,bigger ball
+
+pong shaped like half bean
+
+Checklist:
+	base mechanic (clean)✅
+	death screen, restart ✅
+	ui (score, level, ...runs) ✅
+	shop (power ups, click) 

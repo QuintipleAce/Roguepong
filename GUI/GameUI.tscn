@@ -1,0 +1,128 @@
+[gd_scene format=3 uid="uid://6nq3wqk6s2xk"]
+
+[ext_resource type="Script" uid="uid://bdfmsk11c2juf" path="res://GUI/game_ui.gd" id="1_bu75r"]
+[ext_resource type="FontFile" uid="uid://dejutynnlal3y" path="res://Fonts/Audiowide/Audiowide-Regular.ttf" id="1_egclt"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_rh4jx"]
+font = ExtResource("1_egclt")
+font_size = 48
+font_color = Color(0, 0, 0, 1)
+shadow_size = 5
+
+[sub_resource type="LabelSettings" id="LabelSettings_bup86"]
+font = ExtResource("1_egclt")
+font_size = 32
+font_color = Color(0, 0, 0, 1)
+
+[node name="GameUI" type="Control" unique_id=1228307633]
+modulate = Color(0.86036915, 0.8603692, 0.8603692, 1)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_bu75r")
+
+[node name="BG" type="Control" parent="." unique_id=226134382]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="BG" unique_id=1636947535]
+layout_mode = 0
+offset_right = 280.0
+offset_bottom = 720.0
+scale = Vector2(1.0111922, 1.0079277)
+
+[node name="ColorRect2" type="ColorRect" parent="BG" unique_id=1129547602]
+layout_mode = 1
+offset_left = 280.0
+offset_right = 285.0
+offset_bottom = 720.0
+color = Color(0.6955032, 0.6955031, 0.6955031, 1)
+
+[node name="ColorRect3" type="ColorRect" parent="BG" unique_id=979812608]
+layout_mode = 1
+offset_left = 280.0
+offset_right = 1000.0
+offset_bottom = 5.0
+color = Color(0.6955032, 0.6955031, 0.6955031, 1)
+
+[node name="ColorRect4" type="ColorRect" parent="BG" unique_id=1738557114]
+layout_mode = 1
+offset_left = 280.0
+offset_top = 715.0
+offset_right = 1000.0
+offset_bottom = 720.0
+color = Color(0.6955032, 0.6955031, 0.6955031, 1)
+
+[node name="ColorRect5" type="ColorRect" parent="BG" unique_id=1253791809]
+layout_mode = 1
+offset_left = 995.0
+offset_right = 1000.0
+offset_bottom = 720.0
+color = Color(0.6955032, 0.6955031, 0.6955031, 1)
+
+[node name="ColorRect6" type="ColorRect" parent="BG" unique_id=1170012593]
+layout_mode = 1
+offset_left = 1000.0
+offset_right = 1280.0
+offset_bottom = 720.0
+
+[node name="leftPanel" type="Control" parent="." unique_id=1682203898]
+layout_mode = 1
+anchors_preset = 0
+offset_right = 280.0
+offset_bottom = 720.0
+
+[node name="bounceText" type="Label" parent="leftPanel" unique_id=642136415]
+layout_mode = 1
+offset_top = 100.0
+offset_right = 280.0
+offset_bottom = 235.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+text = "B_count"
+label_settings = SubResource("LabelSettings_rh4jx")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="bounceTitle" type="Label" parent="leftPanel" unique_id=2110716072]
+layout_mode = 1
+offset_right = 280.0
+offset_bottom = 135.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+text = "Bounces:"
+label_settings = SubResource("LabelSettings_rh4jx")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="rightPanel" type="Control" parent="." unique_id=1823265294]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 1000.0
+offset_right = 1280.0
+offset_bottom = 720.0
+
+[node name="timeText" type="Label" parent="rightPanel" unique_id=360614088]
+layout_mode = 1
+offset_top = 100.0
+offset_right = 280.0
+offset_bottom = 240.0
+text = "time"
+label_settings = SubResource("LabelSettings_bup86")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="timeTitle" type="Label" parent="rightPanel" unique_id=2056232418]
+layout_mode = 1
+offset_right = 280.0
+offset_bottom = 135.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+text = "Time:"
+label_settings = SubResource("LabelSettings_rh4jx")
+horizontal_alignment = 1
+vertical_alignment = 1

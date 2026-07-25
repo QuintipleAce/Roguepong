@@ -1,0 +1,95 @@
+[gd_scene format=3 uid="uid://dkb3j7vpupkl4"]
+
+[ext_resource type="Script" uid="uid://kugryf0l3b1" path="res://Scenes/level.gd" id="1_81xng"]
+[ext_resource type="PackedScene" uid="uid://bkgsgplmdrdk4" path="res://Scenes/ball.tscn" id="1_tumq0"]
+[ext_resource type="Shader" uid="uid://ci4xhq1ks5iqb" path="res://Scenes/level.gdshader" id="1_wqkje"]
+[ext_resource type="PackedScene" uid="uid://oopy3lps33rp" path="res://Scenes/pong.tscn" id="2_k5f4k"]
+[ext_resource type="PackedScene" uid="uid://6nq3wqk6s2xk" path="res://GUI/GameUI.tscn" id="3_6phgx"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_bup86"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tumq0"]
+size = Vector2(1366, 10)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k5f4k"]
+size = Vector2(750, 9.999968)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6phgx"]
+size = Vector2(740, 10)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_81xng"]
+size = Vector2(1303, 10)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ivioo"]
+shader = ExtResource("1_wqkje")
+
+[node name="level" type="Node2D" unique_id=1907259095]
+script = ExtResource("1_81xng")
+
+[node name="BG" type="MeshInstance2D" parent="." unique_id=1911210556]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(643.25, 363.75)
+scale = Vector2(1287.5, 728.5)
+mesh = SubResource("BoxMesh_bup86")
+
+[node name="Ball" parent="." unique_id=618609626 instance=ExtResource("1_tumq0")]
+position = Vector2(640, 360)
+
+[node name="Pong" parent="." unique_id=1642161338 instance=ExtResource("2_k5f4k")]
+position = Vector2(300, 360)
+
+[node name="Pong2" parent="." unique_id=627899476 instance=ExtResource("2_k5f4k")]
+position = Vector2(980, 360)
+rotation = 3.1415927
+
+[node name="Pong3" parent="." unique_id=1389611702 instance=ExtResource("2_k5f4k")]
+position = Vector2(640, 20)
+rotation = 1.5707964
+
+[node name="Pong4" parent="." unique_id=666550204 instance=ExtResource("2_k5f4k")]
+position = Vector2(640, 700)
+rotation = -1.5707964
+
+[node name="OutArea" type="Area2D" parent="." unique_id=1534541367]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="OutArea" unique_id=1580294240]
+position = Vector2(673, -5)
+shape = SubResource("RectangleShape2D_tumq0")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="OutArea" unique_id=1037696200]
+position = Vector2(275, 365)
+rotation = -1.5707964
+shape = SubResource("RectangleShape2D_k5f4k")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="OutArea" unique_id=1380586801]
+position = Vector2(1005, 360)
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_6phgx")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="OutArea" unique_id=1846017742]
+position = Vector2(638.5, 724.99994)
+rotation = -3.1415925
+shape = SubResource("RectangleShape2D_81xng")
+
+[node name="GameUI" parent="." unique_id=1228307633 instance=ExtResource("3_6phgx")]
+offset_left = 6.1035156e-05
+offset_right = 6.1035156e-05
+
+[node name="Timer" type="Timer" parent="." unique_id=1759522461]
+autostart = true
+
+[node name="endTimer" type="Timer" parent="." unique_id=748943665]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1316574722]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1301111881]
+material = SubResource("ShaderMaterial_ivioo")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[connection signal="body_entered" from="OutArea" to="." method="_on_out_area_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="endTimer" to="." method="_on_end_timer_timeout"]
