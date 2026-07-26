@@ -9,12 +9,25 @@ func _ready():
 	bounces = 0
 
 func _physics_process(delta):
-	velocity = dir * speed
+	velocity = dir.normalized() * speed
 	
 	var collided = move_and_slide()
 	
 	if collided:
-		dir = dir.bounce(get_last_slide_collision().get_normal())
+		var collider = get_last_slide_collision().get_collider()
+		var y_dist = 0
+		var x_dist = 0
+		var trajectory = Vector2.ZERO
+		
+		if collider is AnimatableBody2D:
+			if not collider.horizontal:
+				y_dist = position.y - collider.position.y
+			else:
+				x_dist = position.x - collider.position.x
+
+		
+		trajectory = Vector2(0.001*x_dist, 0.001*y_dist)
+		dir = dir.bounce(get_last_slide_collision().get_normal()) + trajectory
 		speed *= speed_increment
 		bounces += 1
 
@@ -26,4 +39,5 @@ func _on_start_timer_timeout() -> void:
 	rand_x_dir *= [-1,1].pick_random()
 	rand_y_dir *= [-1,1].pick_random()
 	
-	dir = Vector2(rand_x_dir, rand_y_dir).normalized()
+	#dir = Vector2(rand_x_dir, rand_y_dir).normalized()
+	dir = Vector2(rand_x_dir,rand_y_dir).normalized()
