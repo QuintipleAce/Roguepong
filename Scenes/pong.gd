@@ -10,11 +10,13 @@ var axis: int
 var horizontal: bool
 var x_pos: float = 640
 var y_pos: float = 360
+var length: int = 200
 
 
 func _ready() -> void:
 	input()
 	print(position)
+	$CollisionShape2D.shape.height = length
 
 func _physics_process(delta: float) -> void:
 	movement(up, down, left, right)

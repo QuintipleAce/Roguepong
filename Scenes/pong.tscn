@@ -8,7 +8,6 @@
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_iko0n"]
 radius = 5.0
-height = 100.0
 
 [node name="Pong" type="AnimatableBody2D" unique_id=1411538313 groups=["Paddles"]]
 collision_layer = 2

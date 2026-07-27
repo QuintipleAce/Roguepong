@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
 var speed: int = 300
-var speed_increment: float = 1.05
+var speed_increment: float = 1.025
 var dir: Vector2
 var bounces: int
 
@@ -15,22 +15,27 @@ func _physics_process(delta):
 	
 	if collided:
 		var collider = get_last_slide_collision().get_collider()
-		var y_dist = 0
-		var x_dist = 0
-		var trajectory = Vector2.ZERO
 		
-		if collider is AnimatableBody2D:
-			if not collider.horizontal:
-				y_dist = position.y - collider.position.y
-			else:
-				x_dist = position.x - collider.position.x
-
-		
-		trajectory = Vector2(0.001*x_dist, 0.001*y_dist)
-		dir = dir.bounce(get_last_slide_collision().get_normal()) + trajectory
+		dir = dir.bounce(get_last_slide_collision().get_normal()) + get_trajectory(collider)
 		speed *= speed_increment
 		bounces += 1
 
+
+func get_trajectory(collider):
+	var y_dist = 0
+	var x_dist = 0
+	var trajectory = Vector2.ZERO
+	var friction = Vector2.ZERO
+	
+	if collider is AnimatableBody2D:
+		friction = collider.dir*0.05
+		
+		if not collider.horizontal:
+			y_dist = (position.y - collider.position.y) / collider.length
+		else:
+			x_dist = (position.x - collider.position.x) / collider.length
+
+	return Vector2(0.05*x_dist, 0.05*y_dist) + friction
 
 func _on_start_timer_timeout() -> void:
 	var rand_x_dir = randf_range(0.1, 0.75)
@@ -39,5 +44,5 @@ func _on_start_timer_timeout() -> void:
 	rand_x_dir *= [-1,1].pick_random()
 	rand_y_dir *= [-1,1].pick_random()
 	
-	#dir = Vector2(rand_x_dir, rand_y_dir).normalized()
-	dir = Vector2(rand_x_dir,rand_y_dir).normalized()
+	dir = Vector2(rand_x_dir, rand_y_dir).normalized()
+	#dir = Vector2(1,0).normalized()
