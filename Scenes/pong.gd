@@ -10,7 +10,7 @@ var axis: int
 var horizontal: bool
 var x_pos: float = 640
 var y_pos: float = 360
-var length: int = 200
+var length: int = 100
 
 
 func _ready() -> void:

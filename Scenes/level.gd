@@ -20,8 +20,7 @@ func _on_timer_timeout() -> void:
 
 func _on_out_area_body_entered(body: Node2D) -> void:
 	if body == $Ball:
-		$endTimer.start()
-
+		$Timers/endTimer.start()
 
 
 func _on_end_timer_timeout() -> void:

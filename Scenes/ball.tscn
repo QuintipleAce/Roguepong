@@ -15,7 +15,7 @@ script = ExtResource("1_d60mj")
 
 [node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=1385829869]
 position = Vector2(0, 5.722046e-06)
-scale = Vector2(28.031752, 28.031757)
+scale = Vector2(28, 28)
 mesh = SubResource("SphereMesh_rh4jx")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=397769673]
@@ -27,4 +27,8 @@ shape = SubResource("CircleShape2D_rh4jx")
 one_shot = true
 autostart = true
 
+[node name="trailTimer" type="Timer" parent="." unique_id=1610930636]
+wait_time = 0.05
+
 [connection signal="timeout" from="startTimer" to="." method="_on_start_timer_timeout"]
+[connection signal="timeout" from="trailTimer" to="." method="_on_trail_timer_timeout"]

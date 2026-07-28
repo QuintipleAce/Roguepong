@@ -75,11 +75,6 @@ shape = SubResource("RectangleShape2D_81xng")
 offset_left = 6.1035156e-05
 offset_right = 6.1035156e-05
 
-[node name="Timer" type="Timer" parent="." unique_id=1759522461]
-autostart = true
-
-[node name="endTimer" type="Timer" parent="." unique_id=748943665]
-
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1316574722]
 
 [node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1301111881]
@@ -89,7 +84,15 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Timers" type="Node" parent="." unique_id=814726927]
+
+[node name="Timer" type="Timer" parent="Timers" unique_id=1759522461]
+autostart = true
+
+[node name="endTimer" type="Timer" parent="Timers" unique_id=748943665]
 
 [connection signal="body_entered" from="OutArea" to="." method="_on_out_area_body_entered"]
-[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
-[connection signal="timeout" from="endTimer" to="." method="_on_end_timer_timeout"]
+[connection signal="timeout" from="Timers/Timer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="Timers/endTimer" to="." method="_on_end_timer_timeout"]
