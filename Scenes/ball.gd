@@ -7,8 +7,9 @@ var bounces: int
 var trail_node: Node2D
 
 func _ready():
-	pass
-
+	trail_node = Node2D.new()
+	trail_node.name = "BallTrails"
+	get_tree().current_scene.add_child.call_deferred(trail_node)
 
 func _physics_process(delta):
 	velocity = dir.normalized() * speed
@@ -49,20 +50,11 @@ func _on_start_timer_timeout() -> void:
 	
 	dir = Vector2(rand_x_dir, rand_y_dir).normalized()
 	#dir = Vector2(1,0).normalized()
-	trail_node = Node2D.new()
-	trail_node.name = "BallTrails"
-	get_tree().root.add_child(trail_node)
-	$trailTimer.start()
-
-
-#func _on_trail_timer_timeout() -> void:
-	#trail()
-
 
 func _on_trail_timer_timeout() -> void:
 	var clone = $MeshInstance2D.duplicate()
-	get_tree().root.get_node("BallTrails").add_child(clone)
-	clone.position = position
+	get_tree().current_scene.get_node("BallTrails").add_child(clone)
+	clone.global_position = global_position
 	
 	var tween = get_tree().create_tween()
 	tween.tween_property(clone, "scale", Vector2(0.1,0.1), 0.5)
