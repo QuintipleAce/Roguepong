@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cedeh5apwx7c2"]
+
+[ext_resource type="Script" uid="uid://c4pxfm17ox38k" path="res://Scenes/global.gd" id="1_koean"]
+
+[node name="Global" type="Node" unique_id=1327146597]
+script = ExtResource("1_koean")
+
+[node name="lvlUpTimer" type="Timer" parent="." unique_id=922993473]
+
+[connection signal="timeout" from="lvlUpTimer" to="." method="_on_lvl_up_timer_timeout"]

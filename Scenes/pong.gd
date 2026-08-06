@@ -15,7 +15,6 @@ var length: int = 100
 
 func _ready() -> void:
 	input()
-	print(position)
 	$CollisionShape2D.shape.height = length
 
 func _physics_process(delta: float) -> void:

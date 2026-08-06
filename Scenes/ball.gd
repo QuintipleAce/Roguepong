@@ -1,10 +1,13 @@
 extends CharacterBody2D
 
+
 var speed: int = 300
 var speed_increment: float = 1.025
 var dir: Vector2
 var bounces: int
 var trail_node: Node2D
+var collided: bool
+
 
 func _ready():
 	trail_node = Node2D.new()
@@ -14,7 +17,7 @@ func _ready():
 func _physics_process(delta):
 	velocity = dir.normalized() * speed
 	
-	var collided = move_and_slide()
+	collided = move_and_slide()
 	
 	if collided:
 		var collider = get_last_slide_collision().get_collider()

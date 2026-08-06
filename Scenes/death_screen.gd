@@ -5,7 +5,7 @@ extends Node2D
 func _ready() -> void:
 	$Ball.speed = 800
 	$Ball2.speed = 500
-	
+	Global.difficulty = 1
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
